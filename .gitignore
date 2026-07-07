@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+
+# Virtual environment
+.venv/
+venv/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Django
+*.sqlite3
+media/uploads/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+node_modules/
+.vercel

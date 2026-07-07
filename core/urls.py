@@ -24,7 +24,9 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/auth/', include('authentication.urls')),
     path('api/tasks/', include('tasks.urls')),
-    path('api/annotations/', include('annotations.urls')), # Mounted!
+    path('api/annotations/', include('annotations.urls')), 
+    path('api/annotations/images/', include('annotations.urls')), 
+    
 ]
 
 # Serves media uploads locally during development
