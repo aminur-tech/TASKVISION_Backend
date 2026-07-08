@@ -1,19 +1,45 @@
 from rest_framework import serializers
 from .models import UploadedImage, Annotation
 
+
 class AnnotationSerializer(serializers.ModelSerializer):
-    user = serializers.HiddenField(default=serializers.CurrentUserDefault())
+    # Frontend expects "points", but database stores "polygon"
+    points = serializers.JSONField(source="polygon")
 
     class Meta:
         model = Annotation
-        fields = '__all__'
+        fields = [
+            "id",
+            "image",
+            "points",
+            "label",
+            "created_at",
+        ]
 
 
 class UploadedImageSerializer(serializers.ModelSerializer):
-    user = serializers.HiddenField(default=serializers.CurrentUserDefault())
-    # Sub-serialize related saved shapes so the canvas can load them instantly
-    polygons = AnnotationSerializer(many=True, read_only=True)
+    # Frontend expects "image"
+    image = serializers.CharField(read_only=True)
+
+    # Return all annotations for this image
+    polygons = AnnotationSerializer(
+        source="annotations",
+        many=True,
+        read_only=True
+    )
 
     class Meta:
         model = UploadedImage
-        fields = ['id', 'user', 'image', 'uploaded_at', 'polygons']
+        fields = [
+            "id",
+            "image",
+            "uploaded_at",
+            "user",
+            "polygons",
+        ]
+        read_only_fields = [
+            "id",
+            "user",
+            "uploaded_at",
+            "polygons",
+        ]

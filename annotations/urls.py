@@ -1,11 +1,22 @@
-from django.urls import path, include
+from django.urls import include, path
 from rest_framework.routers import SimpleRouter
+
 from .views import ImageUploadViewSet, AnnotationViewSet
 
 router = SimpleRouter()
-router.register(r'images', ImageUploadViewSet, basename='uploaded-image')
-router.register(r'polygons', AnnotationViewSet, basename='annotation')
+
+router.register(
+    "images",
+    ImageUploadViewSet,
+    basename="images",
+)
+
+router.register(
+    "polygons",
+    AnnotationViewSet,
+    basename="polygons",
+)
 
 urlpatterns = [
-    path('', include(router.urls)),
+    path("", include(router.urls)),
 ]

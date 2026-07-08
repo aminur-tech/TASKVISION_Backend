@@ -1,0 +1,13 @@
+# Set default behavior, in case people don't have core.autocrlf set.
+* text=auto
+
+# Explicitly declare text files you want to always be normalized and converted
+# to native line endings on checkout.
+*.css text
+*.html text
+*.js text
+*.json text
+*.md text
+*.py text
+*.svg text
+*.txt text
